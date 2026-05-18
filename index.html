@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 数字分身系统｜课程介绍页</title>
+  <style>
+    :root {
+      --bg: #f5eee4;
+      --bg-soft: #fffaf3;
+      --surface: rgba(255, 250, 243, 0.82);
+      --surface-strong: rgba(255, 255, 255, 0.92);
+      --ink: #1c1712;
+      --ink-soft: #5e5449;
+      --accent: #d65c31;
+      --accent-deep: #9d3513;
+      --accent-soft: #f6b36f;
+      --teal: #0d6763;
+      --line: rgba(28, 23, 18, 0.12);
+      --shadow: 0 18px 50px rgba(90, 59, 29, 0.12);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+      --container: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(246, 179, 111, 0.28), transparent 26%),
+        radial-gradient(circle at 85% 16%, rgba(13, 103, 99, 0.14), transparent 22%),
+        linear-gradient(180deg, #f7f0e7 0%, #f3ebdf 40%, #f9f6ef 100%);
+      line-height: 1.7;
+    }
+
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 36px 36px;
+      content: "";
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.4), transparent 80%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(247, 240, 231, 0.82);
+      border-bottom: 1px solid rgba(28, 23, 18, 0.08);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 76px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background:
+        linear-gradient(135deg, var(--accent) 0%, #f07c4d 45%, var(--accent-soft) 100%);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      box-shadow: 0 12px 24px rgba(214, 92, 49, 0.28);
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .brand-copy strong {
+      display: block;
+      font-size: 17px;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-copy span {
+      display: block;
+      color: var(--ink-soft);
+      font-size: 13px;
+    }
+
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .menu a {
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: var(--ink-soft);
+      font-size: 14px;
+      transition: 0.25s ease;
+    }
+
+    .menu a:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .hero {
+      padding: 48px 0 26px;
+    }
+
+    .hero-panel {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.82fr);
+      gap: 28px;
+      padding: 34px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      border-radius: 34px;
+      background:
+        linear-gradient(150deg, rgba(255, 250, 243, 0.88), rgba(255, 255, 255, 0.64)),
+        linear-gradient(120deg, rgba(214, 92, 49, 0.08), rgba(13, 103, 99, 0.06));
+      box-shadow: var(--shadow);
+    }
+
+    .hero-panel::after {
+      position: absolute;
+      right: -120px;
+      bottom: -120px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(214, 92, 49, 0.18), transparent 70%);
+      content: "";
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border: 1px solid rgba(214, 92, 49, 0.18);
+      border-radius: 999px;
+      background: rgba(255, 248, 241, 0.84);
+      color: var(--accent-deep);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    h1,
+    h2,
+    h3,
+    .footer-slogan {
+      font-family: "STZhongsong", "Microsoft YaHei", serif;
+    }
+
+    h1 {
+      margin: 18px 0 14px;
+      font-size: clamp(32px, 5vw, 58px);
+      line-height: 1.14;
+      letter-spacing: 0.01em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 17px;
+    }
+
+    .hero-lead {
+      max-width: 720px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      background: linear-gradient(135deg, var(--accent) 0%, #ef7a48 100%);
+      color: #fff;
+      box-shadow: 0 14px 26px rgba(214, 92, 49, 0.24);
+    }
+
+    .button-secondary {
+      border: 1px solid rgba(28, 23, 18, 0.12);
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--ink);
+    }
+
+    .hero-points {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .hero-point {
+      padding: 18px;
+      border: 1px solid rgba(28, 23, 18, 0.08);
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .hero-point strong {
+      display: block;
+      font-size: 15px;
+    }
+
+    .hero-point span {
+      display: block;
+      margin-top: 6px;
+      color: var(--ink-soft);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .visual-card {
+      position: relative;
+      align-self: stretch;
+      display: grid;
+      gap: 16px;
+    }
+
+    .visual-frame {
+      overflow: hidden;
+      border-radius: 28px;
+      border: 1px solid rgba(28, 23, 18, 0.08);
+      background: rgba(255, 255, 255, 0.86);
+      box-shadow: 0 22px 48px rgba(57, 31, 15, 0.18);
+    }
+
+    .visual-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .visual-note {
+      padding: 18px 20px;
+      border-radius: 22px;
+      background: rgba(13, 103, 99, 0.92);
+      color: #f4f7f6;
+      box-shadow: 0 18px 30px rgba(13, 103, 99, 0.2);
+    }
+
+    .visual-note strong {
+      display: block;
+      font-size: 15px;
+    }
+
+    .visual-note p {
+      margin: 10px 0 0;
+      color: rgba(244, 247, 246, 0.82);
+      font-size: 13px;
+    }
+
+    main section {
+      padding: 26px 0;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(28px, 3vw, 40px);
+      line-height: 1.2;
+    }
+
+    .section-heading p {
+      max-width: 680px;
+      margin: 10px 0 0;
+      color: var(--ink-soft);
+    }
+
+    .section-chip {
+      flex-shrink: 0;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(13, 103, 99, 0.14);
+      background: rgba(13, 103, 99, 0.08);
+      color: var(--teal);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .path {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .path-card {
+      position: relative;
+      padding: 24px 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .path-card:hover,
+    .feature-card:hover,
+    .fit-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 46px rgba(68, 40, 18, 0.14);
+    }
+
+    .path-index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, rgba(214, 92, 49, 0.12), rgba(246, 179, 111, 0.3));
+      color: var(--accent-deep);
+      font-weight: 800;
+    }
+
+    .path-card h3 {
+      margin: 18px 0 10px;
+      font-size: 23px;
+    }
+
+    .path-card p {
+      min-height: 90px;
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 14px;
+    }
+
+    .mini-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .mini-list span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .mini-list span::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(214, 92, 49, 0.12);
+      content: "";
+    }
+
+    .feature-grid,
+    .fit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .feature-card,
+    .fit-card {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: var(--surface-strong);
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .feature-card h3,
+    .fit-card h3 {
+      margin: 14px 0 10px;
+      font-size: 24px;
+    }
+
+    .feature-card p,
+    .fit-card p {
+      margin: 0;
+      color: var(--ink-soft);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: rgba(214, 92, 49, 0.1);
+      color: var(--accent-deep);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .highlight-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+      gap: 18px;
+      padding: 26px;
+      border: 1px solid rgba(13, 103, 99, 0.14);
+      border-radius: 30px;
+      background:
+        linear-gradient(160deg, rgba(13, 103, 99, 0.08), rgba(255, 255, 255, 0.86)),
+        rgba(255, 255, 255, 0.82);
+      box-shadow: var(--shadow);
+    }
+
+    .quote-box,
+    .result-box {
+      padding: 24px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(28, 23, 18, 0.08);
+    }
+
+    .quote-box strong,
+    .result-box strong {
+      display: block;
+      font-size: 14px;
+      color: var(--teal);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .quote-box p {
+      margin: 16px 0 0;
+      font-size: 28px;
+      line-height: 1.45;
+      font-family: "STZhongsong", "Microsoft YaHei", serif;
+    }
+
+    .result-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .result-item {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(13, 103, 99, 0.06);
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .footer {
+      margin-top: 28px;
+      padding: 34px 0 42px;
+    }
+
+    .footer-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+      gap: 22px;
+      padding: 28px;
+      border-radius: 32px;
+      background:
+        linear-gradient(145deg, rgba(28, 23, 18, 0.95), rgba(50, 31, 20, 0.96));
+      color: #f8f0e6;
+      box-shadow: 0 26px 54px rgba(28, 23, 18, 0.22);
+    }
+
+    .footer-slogan {
+      margin: 0 0 12px;
+      font-size: clamp(30px, 4vw, 52px);
+      line-height: 1.16;
+    }
+
+    .footer-copy p {
+      margin: 0;
+      max-width: 680px;
+      color: rgba(248, 240, 230, 0.74);
+      font-size: 16px;
+    }
+
+    .footer-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .footer-pills span {
+      padding: 10px 14px;
+      border: 1px solid rgba(248, 240, 230, 0.14);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 13px;
+    }
+
+    .qr-panel {
+      display: grid;
+      align-content: start;
+      gap: 14px;
+      padding: 22px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .qr-panel h3 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .qr-panel p {
+      margin: 0;
+      color: rgba(248, 240, 230, 0.72);
+      font-size: 14px;
+    }
+
+    .qr-box {
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      min-height: 256px;
+      border-radius: 24px;
+      background: #fff6ed;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .qr-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .qr-placeholder {
+      display: grid;
+      gap: 12px;
+      place-items: center;
+      width: 100%;
+      height: 100%;
+      padding: 22px;
+      color: #7c5f44;
+      text-align: center;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(248, 231, 212, 0.86));
+    }
+
+    .qr-placeholder-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 16px);
+      gap: 5px;
+    }
+
+    .qr-placeholder-grid span {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      background: #1f1b17;
+    }
+
+    .qr-placeholder-grid span:nth-child(2n) {
+      background: #e58b57;
+    }
+
+    .qr-placeholder-grid span:nth-child(3n) {
+      background: #0d6763;
+    }
+
+    .qr-note {
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 1120px) {
+      .hero-panel,
+      .highlight-panel,
+      .footer-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .path {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .feature-grid,
+      .fit-grid,
+      .hero-points {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 780px) {
+      .container {
+        width: min(var(--container), calc(100% - 24px));
+      }
+
+      .topbar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 14px 0;
+      }
+
+      .menu {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .hero-panel {
+        padding: 24px;
+      }
+
+      .path,
+      .feature-grid,
+      .fit-grid,
+      .hero-points {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 34px;
+      }
+
+      .quote-box p {
+        font-size: 22px;
+      }
+
+      .footer-panel {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#hero">
+        <div class="brand-mark">AI</div>
+        <div class="brand-copy">
+          <strong>AI 数字分身系统</strong>
+          <span>让知识库真正开始帮你产出内容</span>
+        </div>
+      </a>
+      <nav class="menu" aria-label="页面导航">
+        <a href="#hero">首页</a>
+        <a href="#curriculum">课程目录</a>
+        <a href="#value">你会得到什么</a>
+        <a href="#fit">适合谁</a>
+        <a href="#contact">加我微信</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="container">
+        <div class="hero-panel">
+          <div>
+            <span class="eyebrow">模板＋飞书 SOP＋社群答疑｜从 0 到 1 跑通知识库闭环</span>
+            <h1>这不是一个笔记库。<br>这是一个会越来越懂你、越来越能帮你产出的内容系统。</h1>
+            <p class="hero-lead">
+              你来这里，不是为了把资料存得更整齐，而是为了把输入变成思考，把思考变成内容，把内容变成长期资产。整个页面已经按学习顺序和课程价值排好，你的学员打开就知道先学什么、再做什么、最后能做到什么。
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#curriculum">查看课程目录</a>
+              <a class="button button-secondary" href="#contact">扫码进入学习区</a>
+            </div>
+            <div class="hero-points">
+              <div class="hero-point">
+                <strong>先跑通，再优化</strong>
+                <span>不是先研究插件和样式，而是先把第一条最小闭环跑出来。</span>
+              </div>
+              <div class="hero-point">
+                <strong>不是模板，是系统</strong>
+                <span>知识库、飞书教程、社群答疑一起交付，真正帮学员上手。</span>
+              </div>
+              <div class="hero-point">
+                <strong>越用越像自己</strong>
+                <span>从作者档案到风格资产，再到工作流沉淀，让 AI 站在上下文上协作。</span>
+              </div>
+            </div>
+          </div>
+          <div class="visual-card">
+            <div class="visual-frame">
+              <img src="海报/AI数字分身系统课程主封面-1比1.png" alt="AI 数字分身系统课程主封面">
+            </div>
+            <div class="visual-note">
+              <strong>你买到的不是一个孤零零的模板。</strong>
+              <p>而是一套从认知、安装、搭建、实战到进阶的完整上手路径，目的只有一个：让系统真的开始帮你干活。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="curriculum">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <h2>课程目录</h2>
+            <p>建议学员不要跳着学，先按顺序跑通第一条最小可用闭环，再进入后面的进阶玩法。这样不会越学越乱，反而会越用越顺。</p>
+          </div>
+          <span class="section-chip">推荐学习顺序：先导篇 → 基础篇 → 搭建篇 → 实战篇 → 进阶篇</span>
+        </div>
+
+        <div class="path">
+          <article class="path-card">
+            <span class="path-index">01</span>
+            <h3>先导篇</h3>
+            <p>先看懂这套系统到底是什么、你会得到什么，以及你接下来应该怎么学，避免一上来就把重点放错。</p>
+            <div class="mini-list">
+              <span>这是什么</span>
+              <span>能解决什么问题</span>
+              <span>你会得到什么</span>
+              <span>应该怎么开始</span>
+            </div>
+          </article>
+
+          <article class="path-card">
+            <span class="path-index">02</span>
+            <h3>基础篇</h3>
+            <p>先把认知理顺，再把环境装到可用状态。不是堆工具，而是先把 Obsidian、Claude Code、Codex 跑通。</p>
+            <div class="mini-list">
+              <span>认识系统</span>
+              <span>准备环境</span>
+              <span>安装工具</span>
+              <span>常见问题与避坑</span>
+            </div>
+          </article>
+
+          <article class="path-card">
+            <span class="path-index">03</span>
+            <h3>知识库搭建篇</h3>
+            <p>重点不是把目录摆整齐，而是把“你是谁、你写什么、你怎么表达”真正装进系统，让模板开始变成你的系统。</p>
+            <div class="mini-list">
+              <span>认识结构</span>
+              <span>搭起骨架</span>
+              <span>装入资产</span>
+              <span>用好 Skill</span>
+            </div>
+          </article>
+
+          <article class="path-card">
+            <span class="path-index">04</span>
+            <h3>实战篇</h3>
+            <p>从初始化、收素材、定选题、生成文章到一稿多分发，带学员跑通第一条真正能产生结果的内容工作流。</p>
+            <div class="mini-list">
+              <span>完成初始化</span>
+              <span>素材到选题</span>
+              <span>选题到成稿</span>
+              <span>一稿多分发</span>
+            </div>
+          </article>
+
+          <article class="path-card">
+            <span class="path-index">05</span>
+            <h3>进阶篇</h3>
+            <p>让系统从“能用”进入“能积累、能复利、能放大”，开始沉淀风格、工作流、资产回流和长期迭代能力。</p>
+            <div class="mini-list">
+              <span>资产回流</span>
+              <span>沉淀工作流与 Skill</span>
+              <span>内容轮转</span>
+              <span>长期迭代</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="value">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <h2>你会得到什么</h2>
+            <p>你买到的，不只是一个库，而是一套能持续产出、持续沉淀、持续放大的工作系统。它的重点不是“记更多”，而是“让内容和经验可以被继续调用”。</p>
+          </div>
+          <span class="section-chip">交付形式：知识库模板＋飞书教程＋社群陪跑</span>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="tag">知识库本体</span>
+            <h3>一套可直接上手的结构</h3>
+            <p>不是空白模板，也不是只讲理念，而是已经按内容生产、项目管理、知识沉淀逻辑搭好的底座。</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="tag">飞书 SOP</span>
+            <h3>一条新手也能跑通的路径</h3>
+            <p>从安装、初始化、收件箱使用、素材沉淀、选题管理，到草稿生产和回流复盘，全部有清晰顺序。</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="tag">AI 协作</span>
+            <h3>让 AI 真正站在你的上下文上工作</h3>
+            <p>不是每次都重新解释你是谁，而是让作者档案、风格资产、工作流规则真正参与协作。</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="tag">内容产出</span>
+            <h3>把素材变选题，把选题变成稿</h3>
+            <p>从收输入、做拆解，到做选题、做输出、做回流，整条内容链路是通的，不是零散动作。</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="tag">长期资产</span>
+            <h3>让每一次输出都能继续复用</h3>
+            <p>不是发完就结束，而是把经验、结构、案例、表达慢慢沉淀回系统，变成下一次可调用的资产。</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="tag">社群陪跑</span>
+            <h3>不是买完就丢给你</h3>
+            <p>有答疑、有交流、有后续更新，目标不是把模板卖出去，而是帮助学员真的把系统跑起来。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="highlight-panel">
+          <div class="quote-box">
+            <strong>一句话说明白</strong>
+            <p>知识库，不是仓库，而是工厂。<br>它会把输入变成内容，把内容变成资产，把资产变成长期生产力。</p>
+          </div>
+          <div class="result-box">
+            <strong>学完以后，你至少能做到</strong>
+            <div class="result-list">
+              <div class="result-item">把零散灵感、案例和素材收进同一套系统里，不再到处散着放。</div>
+              <div class="result-item">围绕一个正式选题，跑出自己的第一篇完整内容，并继续拆成多平台表达。</div>
+              <div class="result-item">让 AI 越来越懂你的身份、语气和工作方式，而不是每次从头重新解释。</div>
+              <div class="result-item">把自己的表达习惯、工作流和经验，慢慢沉淀成能反复复用的数字资产。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fit">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <h2>这套内容更适合谁</h2>
+            <p>如果你只是想找一个简单记笔记的软件，它可能不一定适合你；但如果你想搭一个能产出、能沉淀、能让 AI 真正参与协作的个人系统，这套内容会很适合你。</p>
+          </div>
+          <span class="section-chip">不是教你装更多工具，而是教你把系统用起来</span>
+        </div>
+
+        <div class="fit-grid">
+          <article class="fit-card">
+            <span class="tag">内容创作者</span>
+            <h3>想稳定产出的人</h3>
+            <p>适合正在做 AI 内容创作、自媒体、公众号、小红书、课程内容的人，重点是让内容生产从零散变成闭环。</p>
+          </article>
+
+          <article class="fit-card">
+            <span class="tag">超级个体</span>
+            <h3>想把经验沉淀成系统的人</h3>
+            <p>适合想搭个人工作系统、项目管理系统、作者上下文系统的人，让过去做过的事可以继续为未来服务。</p>
+          </article>
+
+          <article class="fit-card">
+            <span class="tag">一人公司</span>
+            <h3>想把能力做成资产的人</h3>
+            <p>适合想把方法论、服务流程、案例经验、内容系统产品化的人，让知识库不只是后台，而是业务底座。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-panel">
+        <div class="footer-copy">
+          <h2 class="footer-slogan">先让系统跑起来。<br>再让系统变强。</h2>
+          <p>
+            这套页面的目标不是把所有功能一次讲完，而是让学员第一眼就知道这是什么、先学什么、接下来该怎么走。真正值钱的，不是你今天收藏了多少内容，而是你后面能不能把这些内容持续调用起来。
+          </p>
+          <div class="footer-pills">
+            <span>知识库模板</span>
+            <span>飞书学习区</span>
+            <span>课程目录清晰</span>
+            <span>社群陪跑答疑</span>
+            <span>多平台内容生产</span>
+          </div>
+        </div>
+
+        <aside class="qr-panel">
+          <h3>加我微信，开通学习区</h3>
+          <p>扫码添加后，备注“AI 数字分身系统”或“已购买课程”，我会帮你开通飞书文档权限，并拉你进微信交流群。</p>
+          <div class="qr-box">
+            <img id="qr-image" alt="微信个人二维码" hidden>
+            <div class="qr-placeholder" id="qr-placeholder">
+              <div class="qr-placeholder-grid" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="qr-note">
+                当前目录还没有检测到二维码图片。<br>
+                你把微信二维码命名为 <strong>wechat-qr.png</strong> 放到当前文件同级目录里，页面会自动替换显示。
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const qrImage = document.getElementById("qr-image");
+    const qrPlaceholder = document.getElementById("qr-placeholder");
+    const candidates = ["wechat-qr.png", "微信二维码.png", "个人微信二维码.png"];
+
+    const tryLoadQr = (index = 0) => {
+      if (index >= candidates.length) {
+        qrPlaceholder.hidden = false;
+        qrImage.hidden = true;
+        return;
+      }
+
+      const tester = new Image();
+      tester.onload = () => {
+        qrImage.src = candidates[index];
+        qrImage.hidden = false;
+        qrPlaceholder.hidden = true;
+      };
+      tester.onerror = () => tryLoadQr(index + 1);
+      tester.src = candidates[index];
+    };
+
+    tryLoadQr();
+  </script>
+</body>
+</html>
