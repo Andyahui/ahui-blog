@@ -199,9 +199,12 @@
 
     h1 {
       margin: 18px 0 14px;
-      font-size: clamp(32px, 5vw, 58px);
-      line-height: 1.14;
+      max-width: 640px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.22;
       letter-spacing: 0.01em;
+      color: #352a21;
+      font-weight: 700;
     }
 
     .hero p {
@@ -520,6 +523,7 @@
     .footer-panel {
       display: grid;
       grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+      align-items: center;
       gap: 22px;
       padding: 28px;
       border-radius: 32px;
@@ -560,11 +564,13 @@
     .qr-panel {
       display: grid;
       align-content: start;
+      justify-items: center;
       gap: 14px;
       padding: 22px;
       border-radius: 26px;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
     }
 
     .qr-panel h3 {
@@ -580,57 +586,25 @@
 
     .qr-box {
       overflow: hidden;
-      display: grid;
-      place-items: center;
-      min-height: 256px;
-      border-radius: 24px;
+      width: 200px;
+      height: 200px;
+      border-radius: 22px;
       background: #fff6ed;
       border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 16px 28px rgba(0, 0, 0, 0.12);
     }
 
     .qr-box img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-    }
-
-    .qr-placeholder {
-      display: grid;
-      gap: 12px;
-      place-items: center;
-      width: 100%;
-      height: 100%;
-      padding: 22px;
-      color: #7c5f44;
-      text-align: center;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(248, 231, 212, 0.86));
-    }
-
-    .qr-placeholder-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 16px);
-      gap: 5px;
-    }
-
-    .qr-placeholder-grid span {
-      width: 16px;
-      height: 16px;
-      border-radius: 4px;
-      background: #1f1b17;
-    }
-
-    .qr-placeholder-grid span:nth-child(2n) {
-      background: #e58b57;
-    }
-
-    .qr-placeholder-grid span:nth-child(3n) {
-      background: #0d6763;
+      object-fit: contain;
+      background: #fff;
     }
 
     .qr-note {
       font-size: 13px;
       line-height: 1.7;
+      color: rgba(248, 240, 230, 0.6);
     }
 
     @media (max-width: 1120px) {
@@ -718,7 +692,7 @@
         <div class="hero-panel">
           <div>
             <span class="eyebrow">模板＋飞书 SOP＋社群答疑｜从 0 到 1 跑通知识库闭环</span>
-            <h1>这不是一个笔记库。<br>这是一个会越来越懂你、越来越能帮你产出的内容系统。</h1>
+            <h1>这不是一个笔记库，<br>而是一套会越来越懂你、越来越能帮你产出的内容系统。</h1>
             <p class="hero-lead">
               你来这里，不是为了把资料存得更整齐，而是为了把输入变成思考，把思考变成内容，把内容变成长期资产。整个页面已经按学习顺序和课程价值排好，你的学员打开就知道先学什么、再做什么、最后能做到什么。
             </p>
@@ -743,7 +717,7 @@
           </div>
           <div class="visual-card">
             <div class="visual-frame">
-              <img src="海报/AI数字分身系统课程主封面-1比1.png" alt="AI 数字分身系统课程主封面">
+              <img src="Image/mainIndex.png" alt="AI 数字分身系统课程主封面">
             </div>
             <div class="visual-note">
               <strong>你买到的不是一个孤零零的模板。</strong>
@@ -950,51 +924,14 @@
 
         <aside class="qr-panel">
           <h3>加我微信，开通学习区</h3>
-          <p>扫码添加后，备注“AI 数字分身系统”或“已购买课程”，我会帮你开通飞书文档权限，并拉你进微信交流群。</p>
+          <p>立即帮你开通飞书文档权限，并拉你进微信交流群。</p>
           <div class="qr-box">
-            <img id="qr-image" alt="微信个人二维码" hidden>
-            <div class="qr-placeholder" id="qr-placeholder">
-              <div class="qr-placeholder-grid" aria-hidden="true">
-                <span></span><span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span><span></span>
-              </div>
-              <div class="qr-note">
-                当前目录还没有检测到二维码图片。<br>
-                你把微信二维码命名为 <strong>wechat-qr.png</strong> 放到当前文件同级目录里，页面会自动替换显示。
-              </div>
-            </div>
+            <img src="Image/wechat-qr.png" alt="微信个人二维码">
           </div>
+          <div class="qr-note">备注“AI 数字分身系统”或“已购买课程”。</div>
         </aside>
       </div>
     </div>
   </footer>
-
-  <script>
-    const qrImage = document.getElementById("qr-image");
-    const qrPlaceholder = document.getElementById("qr-placeholder");
-    const candidates = ["wechat-qr.png", "微信二维码.png", "个人微信二维码.png"];
-
-    const tryLoadQr = (index = 0) => {
-      if (index >= candidates.length) {
-        qrPlaceholder.hidden = false;
-        qrImage.hidden = true;
-        return;
-      }
-
-      const tester = new Image();
-      tester.onload = () => {
-        qrImage.src = candidates[index];
-        qrImage.hidden = false;
-        qrPlaceholder.hidden = true;
-      };
-      tester.onerror = () => tryLoadQr(index + 1);
-      tester.src = candidates[index];
-    };
-
-    tryLoadQr();
-  </script>
 </body>
 </html>
